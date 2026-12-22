@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SOVEREIGN DAWN</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23120d16'/><path d='M10 46L16 20L27 32L32 14L37 32L48 20L54 46Z' fill='%23f6c96a'/></svg>" />
+  <script type="module" crossorigin src="/sovereign-dawn-play/assets/index-CHdYEuC6.js"></script>
+  <link rel="stylesheet" crossorigin href="/sovereign-dawn-play/assets/index-DPCR0sMl.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Floating Damage Numbers Layer -->
+    <div id="floating-layer"></div>
+
+    <!-- Top HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top-left">
+        <div class="player-badge">
+          <div class="player-title">THE DAWNBLADE</div>
+          <div class="bar-wrap hp-wrap">
+            <div class="bar-fill hp-fill" id="hp-fill"></div>
+            <span class="bar-text" id="hp-text">100 / 100</span>
+          </div>
+          <div class="bar-wrap focus-wrap">
+            <div class="bar-fill focus-fill" id="focus-fill"></div>
+            <span class="bar-text" id="focus-text">FOCUS 0%</span>
+          </div>
+          <div class="dash-row">
+            <span class="dash-label">DASH</span>
+            <div class="dash-pips" id="dash-pips"></div>
+            <span class="parry-chip" id="parry-chip">PARRY READY</span>
+          </div>
+          <div class="relic-bar" id="relic-bar"></div>
+        </div>
+      </div>
+
+      <div class="hud-top-center">
+        <div class="chamber-banner">
+          <div class="chamber-num" id="chamber-num">CHAMBER I / V</div>
+          <div class="chamber-name" id="chamber-name">HALL OF FIRST LIGHT</div>
+          <div class="chamber-sub" id="chamber-sub">FOES REMAINING: 4</div>
+        </div>
+      </div>
+
+      <div class="hud-top-right">
+        <div class="run-meta">
+          <span id="run-timer">00:00</span>
+          <span id="combo-counter" class="combo-counter hidden">0 HIT</span>
+        </div>
+        <button id="mute-btn" class="icon-btn" title="Toggle Audio">🔊</button>
+      </div>
+
+      <!-- Boss HP Bar -->
+      <div id="boss-hud" class="boss-hud hidden">
+        <div class="boss-name-row">
+          <span class="boss-title">THE GILDED SOVEREIGN</span>
+          <span class="boss-phase" id="boss-phase">PHASE I — AWAKENED</span>
+        </div>
+        <div class="boss-bar-wrap">
+          <div class="boss-bar-fill" id="boss-hp-fill"></div>
+          <div class="boss-phase-notch"></div>
+        </div>
+      </div>
+
+      <!-- Shrine Prompt -->
+      <div id="shrine-prompt" class="shrine-prompt hidden">
+        <div class="shrine-glow-text">✦ RELIC SHRINE AWAKENED ✦</div>
+        <div class="shrine-sub-text">APPROACH THE CENTER PEDESTAL TO CLAIM A BOON</div>
+      </div>
+
+      <!-- Center Announcement Banner -->
+      <div id="center-announce" class="center-announce hidden"></div>
+
+      <!-- Bottom Controls Strip (Desktop) -->
+      <div class="controls-strip" id="controls-strip">
+        <span><b>WASD</b> Move</span>
+        <span><b>LMB / J</b> 3-Hit Combo</span>
+        <span><b>SPACE</b> Dash</span>
+        <span><b>RMB / Q</b> Parry</span>
+        <span><b>E / F</b> Solar Nova</span>
+      </div>
+    </div>
+
+    <!-- Mobile Touch Controls -->
+    <div id="touch-controls" class="touch-controls hidden">
+      <div id="touch-stick-zone" class="touch-stick-zone">
+        <div class="stick-base"><div id="stick-knob" class="stick-knob"></div></div>
+      </div>
+      <div class="touch-actions">
+        <button id="btn-nova" class="t-btn t-nova">NOVA</button>
+        <button id="btn-parry" class="t-btn t-parry">PARRY</button>
+        <button id="btn-dash" class="t-btn t-dash">DASH</button>
+        <button id="btn-atk" class="t-btn t-atk">SLASH</button>
+      </div>
+    </div>
+
+    <!-- Title Screen -->
+    <div id="title-screen" class="overlay-screen">
+      <div class="title-vignette"></div>
+      <div class="title-card">
+        <div class="title-eyebrow">⚔ SUNFORGED ACTION ROGUELITE ⚔</div>
+        <h1 class="game-title">SOVEREIGN DAWN</h1>
+        <p class="game-subtitle">
+          Wield the Dawnblade across five obsidian sanctums. Parry molten steel, claim sacred relics, and shatter the Gilded Sovereign.
+        </p>
+        <div class="title-actions">
+          <button id="play-btn" class="primary-btn">ENTER THE CITADEL</button>
+        </div>
+        <div class="title-stats" id="title-stats"></div>
+        <div class="title-controls-grid">
+          <div><span>WASD / Stick</span> Move</div>
+          <div><span>LMB / J</span> 3-Hit Combo</div>
+          <div><span>SPACE / Shift</span> Invincible Dash</div>
+          <div><span>RMB / Q</span> Timed Parry</div>
+          <div><span>E / F</span> Solar Nova</div>
+          <div><span>Gamepad &amp; Touch</span> Supported</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Relic Selection Modal -->
+    <div id="relic-modal" class="overlay-screen hidden">
+      <div class="relic-panel">
+        <div class="relic-eyebrow">✦ RELIC SHRINE OF THE DAWN ✦</div>
+        <h2 class="relic-heading">CHOOSE YOUR BOON</h2>
+        <div id="relic-cards" class="relic-cards"></div>
+      </div>
+    </div>
+
+    <!-- Victory / Defeat Modal -->
+    <div id="end-modal" class="overlay-screen hidden">
+      <div class="end-panel">
+        <div id="end-eyebrow" class="relic-eyebrow">VICTORY</div>
+        <h2 id="end-title" class="end-title">DAWN RESTORED</h2>
+        <p id="end-desc" class="end-desc"></p>
+        <div id="end-stats" class="end-stats"></div>
+        <div class="title-actions">
+          <button id="restart-btn" class="primary-btn">PLAY AGAIN</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-screen" class="loading-screen">
+      <div class="loading-inner">
+        <div class="loading-title">SOVEREIGN DAWN</div>
+        <div class="loading-bar-wrap"><div id="loading-bar" class="loading-bar"></div></div>
+        <div id="loading-text" class="loading-text">FORGING OBSIDIAN CITADEL...</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
