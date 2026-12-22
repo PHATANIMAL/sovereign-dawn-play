@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SOVEREIGN DAWN</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23120d16'/><path d='M10 46L16 20L27 32L32 14L37 32L48 20L54 46Z' fill='%23f6c96a'/></svg>" />
-  <script type="module" crossorigin src="./assets/index-BvX0mPis.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Df2IQ2h-.css">
+  <script type="module" crossorigin src="./assets/index-BYJ1mDy8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CpkX6uq0.css">
 </head>
 <body>
   <div id="app">
@@ -75,6 +75,28 @@
         <div class="shrine-sub-text">APPROACH THE CENTER PEDESTAL TO CLAIM A BOON</div>
       </div>
 
+      <!-- Vesper-Style Flight Telemetry HUD (visible ONLY while flying) -->
+      <div id="flight-hud" class="flight-hud hidden">
+        <div class="flight-hud-left">
+          <div class="flight-telemetry-lbl" id="flight-mode-lbl">HOVER</div>
+          <div class="flight-speed-row">
+            <span class="flight-num" id="flight-speed-val">0</span>
+            <span class="flight-unit">KM/H</span>
+          </div>
+          <div class="flight-boost-meta"><span>THRUST</span><span id="flight-boost-pct">100%</span></div>
+          <div class="flight-boost-wrap">
+            <div class="flight-boost-fill" id="flight-boost-fill"></div>
+          </div>
+        </div>
+        <div class="flight-hud-right">
+          <div class="flight-telemetry-lbl">ALTITUDE</div>
+          <div class="flight-alt-row">
+            <span class="flight-num" id="flight-alt-val">0</span>
+            <span class="flight-unit">M</span>
+          </div>
+        </div>
+      </div>
+
       <!-- Center Announcement Banner -->
       <div id="center-announce" class="center-announce hidden"></div>
 
@@ -96,10 +118,13 @@
       </div>
       <div class="touch-actions">
         <button id="btn-fly" class="t-btn t-fly">FLY</button>
-        <button id="btn-nova" class="t-btn t-nova">NOVA</button>
-        <button id="btn-parry" class="t-btn t-parry">PARRY</button>
-        <button id="btn-dash" class="t-btn t-dash">ROLL</button>
-        <button id="btn-atk" class="t-btn t-atk">SLASH</button>
+        <button id="btn-nova" class="t-btn t-nova t-ground-only">NOVA</button>
+        <button id="btn-parry" class="t-btn t-parry t-ground-only">PARRY</button>
+        <button id="btn-dash" class="t-btn t-dash t-ground-only">ROLL</button>
+        <button id="btn-atk" class="t-btn t-atk t-ground-only">SLASH</button>
+        <button id="btn-boost" class="t-btn t-boost t-flight-only">BOOST</button>
+        <button id="btn-climb" class="t-btn t-climb t-flight-only">UP</button>
+        <button id="btn-slam" class="t-btn t-slam t-flight-only">SLAM</button>
       </div>
     </div>
 
