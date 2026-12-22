@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SOVEREIGN DAWN</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23120d16'/><path d='M10 46L16 20L27 32L32 14L37 32L48 20L54 46Z' fill='%23f6c96a'/></svg>" />
-  <script type="module" crossorigin src="/sovereign-dawn-play/assets/index--iOm2Azx.js"></script>
-  <link rel="stylesheet" crossorigin href="/sovereign-dawn-play/assets/index-Dxr8L92F.css">
+  <script type="module" crossorigin src="/sovereign-dawn-play/assets/index-DX96i0KX.js"></script>
+  <link rel="stylesheet" crossorigin href="/sovereign-dawn-play/assets/index-Dpc-cvee.css">
 </head>
 <body>
   <div id="app">
@@ -38,10 +38,14 @@
       </div>
 
       <div class="hud-top-center">
+        <div class="compass-wrap">
+          <div class="compass-track" id="compass-track"></div>
+          <div class="compass-caret">▾</div>
+        </div>
         <div class="chamber-banner">
-          <div class="chamber-num" id="chamber-num">CHAMBER I / V</div>
-          <div class="chamber-name" id="chamber-name">HALL OF FIRST LIGHT</div>
-          <div class="chamber-sub" id="chamber-sub">FOES REMAINING: 4</div>
+          <div class="chamber-num" id="chamber-num">DAWNLANDS — OPEN WORLD</div>
+          <div class="chamber-name" id="chamber-name">DAWN COURTYARD</div>
+          <div class="chamber-sub" id="chamber-sub">ALT 0m · EXPLORE OR FLY [V]</div>
         </div>
       </div>
 
@@ -77,10 +81,11 @@
       <!-- Bottom Controls Strip (Desktop) -->
       <div class="controls-strip" id="controls-strip">
         <span><b>WASD</b> Move</span>
-        <span><b>LMB / J</b> 3-Hit Combo</span>
-        <span><b>SPACE</b> Dash</span>
-        <span><b>RMB / Q</b> Parry</span>
-        <span><b>E / F</b> Solar Nova</span>
+        <span><b>LMB</b> Combo / Air Dive-Slam</span>
+        <span><b>SPACE</b> Roll</span>
+        <span><b>V / 2×SPACE</b> Fly</span>
+        <span><b>RMB</b> Parry</span>
+        <span><b>E</b> Nova</span>
       </div>
     </div>
 
@@ -90,9 +95,10 @@
         <div class="stick-base"><div id="stick-knob" class="stick-knob"></div></div>
       </div>
       <div class="touch-actions">
+        <button id="btn-fly" class="t-btn t-fly">FLY</button>
         <button id="btn-nova" class="t-btn t-nova">NOVA</button>
         <button id="btn-parry" class="t-btn t-parry">PARRY</button>
-        <button id="btn-dash" class="t-btn t-dash">DASH</button>
+        <button id="btn-dash" class="t-btn t-dash">ROLL</button>
         <button id="btn-atk" class="t-btn t-atk">SLASH</button>
       </div>
     </div>
@@ -104,7 +110,7 @@
         <div class="title-eyebrow">⚔ SUNFORGED ACTION ROGUELITE ⚔</div>
         <h1 class="game-title">SOVEREIGN DAWN</h1>
         <p class="game-subtitle">
-          Wield the Dawnblade across five obsidian sanctums. Parry molten steel, claim sacred relics, and shatter the Gilded Sovereign.
+          Soar across a vast ruined open world on golden wings, shatter ancient gothic sanctuaries, and clash with The Gilded Sovereign beneath the Solar Eclipse.
         </p>
         <div class="title-actions">
           <button id="play-btn" class="primary-btn">ENTER THE CITADEL</button>
@@ -113,7 +119,7 @@
         <div class="title-controls-grid">
           <div><span>WASD / Stick</span> Move</div>
           <div><span>LMB / J</span> 3-Hit Combo</div>
-          <div><span>SPACE / Shift</span> Invincible Dash</div>
+          <div><span>SPACE</span> Roll &nbsp;|&nbsp; <span>V / 2×SPACE</span> Fly</div>
           <div><span>RMB / Q</span> Timed Parry</div>
           <div><span>E / F</span> Solar Nova</div>
           <div><span>Gamepad &amp; Touch</span> Supported</div>
